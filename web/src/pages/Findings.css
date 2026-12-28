@@ -1,0 +1,56 @@
+.findings { gap: 0; }
+.findings .page-head { padding-block-end: 32px; }
+.findings-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 56px; align-items: start; padding-block: clamp(32px, 5vw, 56px); border-block-start: 1px solid var(--line); }
+.findings-text, .findings-picture, .findings-method { display: grid; gap: 14px; align-content: start; justify-items: start; }
+.findings-text h2 { text-wrap: balance; }
+.findings-checks { padding-inline-start: 14px; border-inline-start: 3px solid var(--accent); color: var(--ink-2); font-size: 14px; }
+.findings-picture > * { width: 100%; }
+.findings-picture > .button { width: auto; }
+.findings-method { padding-block-start: clamp(32px, 5vw, 56px); border-block-start: 1px solid var(--line); }
+
+.findings-track { height: 12px; }
+.findings-track > span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--series-1); }
+.findings-value { font-variant-numeric: tabular-nums; text-align: end; }
+
+.findings-bars, .findings-words, .findings-pairs { margin: 0; padding: 0; list-style: none; }
+.findings-bars a { display: grid; grid-template-columns: 40px 32px minmax(0, 1fr) 52px; align-items: center; gap: 0 12px; padding: 6px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.findings-bars a:hover, .findings-words a:hover { background: var(--surface-2); }
+.findings-bars a:hover strong, .findings-words a:hover strong { text-decoration: underline; }
+.findings-bars svg { grid-row: span 2; }
+.findings-range { grid-column: 3 / -1; color: var(--ink-2); font-size: 13px; }
+
+.findings-words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 4px 16px; }
+.findings-words a { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-content: center; gap: 0 12px; padding: 6px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.findings-words svg { grid-row: span 2; }
+.findings-words strong { align-self: end; }
+.findings-words span:last-child { color: var(--ink-2); font-size: 14px; }
+.findings-pairs a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.findings-compare, .findings-ranks { display: grid; gap: 20px; margin: 0; }
+.findings-compare dd { display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: center; gap: 12px; margin: 4px 0 0; }
+.findings-compare .findings-track { height: 20px; }
+.findings-example { font: 500 1.25rem/1.35 var(--font-display); }
+.findings-ranks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.findings-ranks div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.findings-ranks dt { color: var(--ink-2); }
+.findings-ranks dd { margin: 0; font: 700 3rem/1.1 var(--font-display); }
+.findings-ranks small { font: 16px var(--font-body); color: var(--ink-2); }
+
+.findings-figure { display: grid; gap: 10px; margin: 0; }
+.findings-figure svg { display: block; width: 100%; height: auto; }
+/* Two lines are kept free, so the page does not move when the text changes. */
+.findings-figure figcaption { min-height: 3.1em; color: var(--ink-2); font-size: 14px; }
+.findings-tick { fill: var(--ink-2); font-size: 14px; }
+.findings-row { fill: var(--ink); font-size: 15px; font-weight: 500; }
+.findings-dot { fill: var(--series-1); stroke: var(--bg); stroke-width: 1; }
+.findings-mean { stroke: var(--ink); stroke-width: 2.5; }
+.findings-table { max-height: 440px; overflow-y: auto; }
+
+@media (max-width: 860px) {
+  .findings-item { grid-template-columns: minmax(0, 1fr); }
+}
+/* The drawings shrink with the screen, so their text has to grow. */
+@media (max-width: 520px) {
+  .findings-tick { font-size: 25px; }
+  .findings-row { font-size: 25px; }
+}
