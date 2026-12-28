@@ -1,0 +1,52 @@
+/* Every colour in the application comes from here. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #eef4f3;
+  --ink: #10262b;
+  --ink-2: #4d6266;
+  --line: #d3dedd;
+  /* Border of text fields and selects: 3:1 against the page in both themes. */
+  --control-line: #75898c;
+  --grid: #e6edec;
+  --band: #12343b;
+  --on-band: #f4f8f7;
+  --accent: #ffcb47;
+  --on-accent: #1d1a08;
+  --link: #0a6172;
+  --focus: #0a6172;
+  /* Selection slots: checked for colour-blind safety as a set of three. */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  /* Sequential scale for the similarity matrix, low to high. */
+  --seq-low: #e8f1f1;
+  --seq-high: #0b4a57;
+  --muted-mark: #b9c7c6;
+  --radius: 10px;
+  --shadow: 0 6px 24px rgb(16 38 43 / 14%);
+  --font-display: 'Space Grotesk', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0d1a1d;
+    --surface: #132327;
+    --surface-2: #1a2f34;
+    --ink: #eaf2f1;
+    --ink-2: #a3b7b7;
+    --line: #2b4147;
+    --grid: #22363b;
+    --band: #0a2a31;
+    --on-band: #f4f8f7;
+    --link: #7fd0de;
+    --focus: #ffcb47;
+    --seq-low: #1b3238;
+    --seq-high: #a9e4ec;
+    --muted-mark: #4a6066;
+    --shadow: 0 6px 24px rgb(0 0 0 / 45%);
+  }
+}
