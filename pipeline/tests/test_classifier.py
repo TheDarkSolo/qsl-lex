@@ -1,4 +1,5 @@
 import json
+import runpy
 
 import numpy as np
 import pandas as pd
@@ -149,3 +150,18 @@ def test_measure_reports_every_part(monkeypatch, tmp_path):
     assert metrics["sample"]["sourceRows"] == len(frame)
     assert set(metrics["splits"]["results"]) == {"byRow", "byWord", "byWordGroup"}
     assert metrics["candidates"]["results"][0]["name"] == "small"
+
+
+@pytest.mark.filterwarnings("ignore::RuntimeWarning")
+def test_a_model_from_the_module_command_can_be_loaded_elsewhere(monkeypatch, tmp_path):
+    # Training is tested above. Here only the way the command saves the model matters.
+    frame = with_groups(make_rows(["w1"]))
+    monkeypatch.setattr(classifier, "load_training_sample", lambda *args: frame)
+    monkeypatch.setattr(classifier, "measure", lambda *args: {})
+    path = tmp_path / "model.joblib"
+    monkeypatch.setattr(
+        "sys.argv", ["classifier", str(tmp_path), str(tmp_path / "m.json"), str(path)]
+    )
+    runpy.run_module("qsl_lex.classifier", run_name="__main__", alter_sys=True)
+    # The functions inside the file must come from the package, not from "__main__".
+    assert classifier.load_model(path)[0].func is classifier.hand_geometry

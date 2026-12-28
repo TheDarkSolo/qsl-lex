@@ -404,4 +404,8 @@ def _main() -> None:
 
 
 if __name__ == "__main__":
-    _main()
+    # A model remembers where its functions live. Started this way, this file is called
+    # "__main__", and no other program could load the model. The imported copy has the real name.
+    from qsl_lex import classifier
+
+    classifier._main()
