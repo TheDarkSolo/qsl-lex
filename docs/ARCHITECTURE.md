@@ -11,7 +11,6 @@ sign videos ──> pipeline/ (Python) ──> web/public/data/*.json ──> we
 | `pipeline/` | `qsl_lex` Python package: frames, MediaPipe keypoints, handshape classifier, aggregation, language similarity, CLI |
 | `web/` | React + Vite + D3 application |
 | `web/public/data/` | Aggregated data the application reads. Contains no video and no per-frame keypoints |
-| `legacy/landing/` | The original 2023 landing page, kept as it was |
 
 ## Keypoint record (pipeline CSV)
 

@@ -101,7 +101,6 @@ qsl-lex export data/labelled ../web/public/data
 | `web/public/data/` | the JSON files that the application reads |
 | `pipeline/` | the `qsl_lex` Python package and its tests |
 | `docs/` | architecture, data, findings and model reports, and screenshots |
-| `legacy/` | the original landing page from 2023 |
 | `.github/workflows/` | checks for every push, and a manual deploy |
 
 ## Data
@@ -144,7 +143,7 @@ QSL-LEX began as a senior project (CSCI 408) at Nazarbayev University.
 - **Team:** Nurtore Amangeldi, Aslanbay Myrkalykov, Yerslan Shakenov, Ayan Zhapsar
 - **Supervisors:** Anara Sandygulova, Medet Mukushev
 
-The research group supplied the keypoints and labels. The team built the first version, a landing page and D3 charts, in 2023-24. The landing page and early D3 charts are kept in [`legacy/`](legacy/README.md). A React prototype and later D3 charts were made in separate repositories.
+The research group supplied the keypoints and labels. The team built the first version, a landing page and D3 charts, in 2023-24. The home page follows that landing page, with new code. A React prototype and later D3 charts were made in separate repositories.
 
 The web application and the pipeline in this repository were written in December 2026.
 
