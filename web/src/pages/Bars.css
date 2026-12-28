@@ -1,0 +1,49 @@
+.bars-filter { width: 180px; max-width: 100%; }
+
+.bars-section { display: grid; gap: 16px; }
+.bars-section[data-stale] .bars-chart, .bars-section[data-stale] table { opacity: 0.5; }
+.bars-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; }
+.bars-heading { display: grid; gap: 4px; }
+.bars-count, .bars-notes { font-size: 14px; color: var(--ink-2); }
+.bars-notes { display: grid; gap: 4px; }
+.bars-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.bars-actions .button:disabled { opacity: 0.5; cursor: default; }
+
+/* The tooltip of the last row may stick out below the card. */
+.bars-chart { overflow: visible; padding: 8px 0; }
+.bars-list { margin: 0; padding: 0; list-style: none; }
+.bars-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.bars-row:hover, .bars-row:focus-visible { background: var(--surface-2); }
+.bars-row:hover .bars-name { text-decoration: underline; }
+.bars-row:focus-visible { outline-offset: -3px; }
+
+.bars-label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.bars-glyph { flex: none; width: 36px; height: 36px; color: var(--ink-2); }
+.bars-glyph svg { display: block; }
+
+/* The border is the zero line; it runs unbroken from row to row. */
+.bars-plot { align-self: stretch; display: grid; align-content: center; gap: 3px; padding: 8px 0; border-left: 1px solid var(--line); }
+.bars-line { display: flex; align-items: center; gap: 6px; height: 13px; }
+/* 52px stays free so the value of the longest bar still fits. */
+.bars-bar { flex: none; height: 11px; width: calc((100% - 52px) * var(--bar)); min-width: 2px; border-radius: 0 4px 4px 0; forced-color-adjust: none; }
+.bars-bar[data-empty] { min-width: 0; }
+.bars-value { font-size: 12px; line-height: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.bars-tooltip { width: max-content; display: grid; gap: 4px; }
+.bars-tooltip[data-above] { transform: translateY(-100%); }
+.bars-tooltip-title { font-weight: 600; }
+.bars-tooltip-line { display: flex; align-items: baseline; gap: 8px; color: var(--ink-2); }
+.bars-tooltip-line strong { color: var(--ink); }
+
+@media (max-width: 560px) {
+  .bars-row { grid-template-columns: 88px minmax(0, 1fr); padding: 0 10px; }
+  .bars-label { gap: 6px; }
+}
