@@ -1,0 +1,31 @@
+.layout { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+/* As high as the screen, so the footer does not jump while a page loads. */
+.layout-content { flex: 1 0 auto; min-height: 100vh; min-height: 100dvh; }
+/* Focus lands here after a page change; an outline around the whole page would say nothing. */
+.layout-content:focus { outline: none; }
+
+.layout-skip { position: absolute; z-index: 40; top: 8px; inset-inline-start: 8px; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--on-accent); transform: translateY(-200%); }
+.layout-skip:focus { transform: none; }
+
+.layout-header { position: relative; z-index: 30; background: var(--band); color: var(--on-band); }
+.layout-header :focus-visible, .layout-footer :focus-visible { outline-color: var(--accent); }
+.layout-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1280px; min-height: 64px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.layout-wordmark { display: flex; align-items: center; min-height: 44px; font: 700 21px var(--font-display); color: var(--on-band); text-decoration: none; white-space: nowrap; }
+
+.layout-nav { display: flex; gap: 4px; }
+.layout-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-block: 3px solid transparent; color: var(--on-band); font-size: 15px; font-weight: 500; text-decoration: none; }
+.layout-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.layout-nav a[aria-current='page'] { border-block-end-color: var(--accent); }
+.layout-menu-button { display: none; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: 500 15px var(--font-body); cursor: pointer; }
+
+.layout-footer { background: var(--band); color: var(--on-band); font-size: 14px; }
+.layout-footer-inner { display: grid; gap: 6px; max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px); }
+.layout-footer a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+
+@media (max-width: 860px) {
+  .layout-menu-button { display: block; }
+  .layout-nav { position: absolute; top: 100%; inset-inline: 0; flex-direction: column; gap: 0; padding: 4px 0 12px; border-block-start: 1px solid rgb(from var(--on-band) r g b / 25%); background: var(--band); box-shadow: var(--shadow); }
+  .layout-nav[data-open='false'] { display: none; }
+  .layout-nav a { padding: 0 clamp(16px, 4vw, 40px); border-block: 0; border-inline-start: 4px solid transparent; }
+  .layout-nav a[aria-current='page'] { border-inline-start-color: var(--accent); }
+}
