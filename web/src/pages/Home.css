@@ -1,0 +1,194 @@
+.home-inner { max-width: 1280px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 40px); }
+.home-section { padding-block: clamp(48px, 7vw, 88px); }
+.home-section > h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+/* The landing takes its colours from the photograph: sand sky, dusk olive, chestnut horse. */
+.home {
+  --home-sand: #f1e8d5;
+  --home-tile: #dfd0b0;
+  --home-wheat: #ead7a9;
+  --home-dusk: #2b2516;
+  --home-dusk-2: #655a40;
+  --home-chestnut: #8a3f1b;
+  --home-class: #a5532b;
+  --home-night: #0a0908;
+}
+@media (prefers-color-scheme: dark) {
+  .home { --home-sand: #201c13; --home-tile: #cdbb95; --home-dusk: #f1e8d5; --home-dusk-2: #bfb193; --home-chestnut: #e39a6b; }
+}
+
+/* On this page the photograph starts behind the site header, which is 64px high. */
+.home { margin-top: -64px; }
+.layout-header:has(+ .layout-content .home) { background: transparent; }
+.layout-header:has(+ .layout-content .home):has([aria-expanded='true']) { background: var(--band); }
+
+.home-hero { position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: max(100vh, 480px); min-height: max(100svh, 480px); padding: 64px 16px 0; overflow: hidden; isolation: isolate; color: #fff; text-align: center; background: linear-gradient(#5c5140, #a99a7c 33%, #7d7455 44%, #4a4226 60%, #2b2512); }
+.home-hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 47% 0; }
+/* Works like a graduated filter on a camera: the sky is darker towards the top, the horizon keeps its light. */
+.home-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(52 36 16 / 70%), rgb(62 42 18 / 50%) 20%, rgb(62 42 18 / 38%) 32%, transparent 44%, transparent 68%, rgb(20 16 6 / 45%)); }
+.home-hero-text { grid-row: 1; display: grid; gap: clamp(8px, 1.4vw, 18px); padding-top: clamp(16px, 5vh, 56px); }
+.home-hero h1 { font-size: clamp(2.9rem, 7.6vw, 7.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.025em; }
+.home-hero h1 span, .home-hero p span { display: inline-block; }
+.home-hero p { max-width: none; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.25; }
+.home-hero-actions { grid-row: 3; display: grid; justify-items: center; gap: 12px; padding-bottom: 12px; }
+.home-go { display: grid; place-items: center; min-width: 136px; min-height: 60px; border-radius: 12px; background: var(--home-wheat); color: #2b2516; font: 700 1.375rem var(--font-display); text-decoration: none; transition: background 0.2s; }
+.home-go:hover { background: var(--accent); }
+.home-down { display: grid; place-items: center; width: 64px; height: 48px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.home-down path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.home-hero :focus-visible, .home-portraits :focus-visible, .home-explore :focus-visible, .home-method :focus-visible { outline-color: var(--accent); }
+
+.home-about { background: var(--home-sand); color: var(--home-dusk); }
+.home-about:focus { outline: none; }
+.home-about .home-inner { display: grid; gap: 24px; padding-block: clamp(64px, 10vw, 136px); }
+.home-about h2, .home-team h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--home-chestnut); }
+.home-about .home-inner > div { display: grid; gap: 1em; font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.45; }
+.home-about p { max-width: 44em; text-wrap: pretty; }
+.home-about a { color: inherit; text-decoration-color: var(--home-chestnut); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.home-about a:hover { color: var(--home-chestnut); }
+
+.home-portraits { background: var(--home-night); color: #f6efe1; }
+.home-portraits figure { position: relative; margin: 0; }
+.home-portraits img { display: block; width: 100%; height: auto; mask-image: linear-gradient(#000 72%, transparent); }
+.home-portraits figcaption { display: grid; gap: 12px; padding: 0 clamp(16px, 4vw, 40px) 56px; }
+.home-portraits strong { display: block; margin-bottom: 0.18em; font: 700 clamp(3rem, 7vw, 6.5rem)/1 var(--font-display); letter-spacing: -0.03em; color: var(--home-wheat); white-space: nowrap; }
+.home-portraits figcaption p:first-child { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.35; }
+.home-source { font-size: 14px; color: #c3b9a5; }
+.home-source a { color: inherit; }
+
+/* The bridge from the photographs to the data: it starts in their black and ends in the colour of the site. */
+/* One pixel of overlap hides the seam where the height of a photo is not a whole number. */
+.home-explore { position: relative; margin-top: -1px; background: linear-gradient(var(--home-night), var(--band) 30%); color: var(--on-band); overflow: hidden; }
+.home-explore > .home-inner { padding-block: clamp(56px, 8vw, 104px) 48px; }
+.home-explore-top { display: grid; gap: 24px; }
+.home-explore h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); letter-spacing: -0.02em; text-wrap: balance; }
+/* Keeps the title from moving when the number arrives. */
+.home-count { display: inline-block; min-width: 2ch; }
+.home-intro { display: grid; gap: 20px; align-content: center; }
+.home-intro > p { font-size: 1.125rem; max-width: 42ch; }
+.home-intro > .home-aside { font-size: 1rem; color: color-mix(in oklab, var(--on-band) 80%, var(--band)); }
+.home-intro .button, .home-findings .button { display: inline-flex; align-items: center; text-decoration: none; }
+.home-findings { margin-top: 32px; }
+.home-intro .button-primary:hover { background: color-mix(in oklab, var(--accent) 88%, var(--on-band)); }
+
+.home-picture { aspect-ratio: 1.05; }
+.home-picture .status, .home-picture .status p { color: var(--on-band); }
+.home-field { margin: 0; }
+.home-field svg { display: block; width: 100%; height: auto; }
+.home-hand path { stroke-linecap: round; stroke-linejoin: round; }
+.home-hand-skin { fill: var(--hand-skin); stroke: var(--hand-skin); }
+.home-hand-bones { fill: none; stroke: var(--hand-bone); }
+.home-small-hand { --hand-skin: color-mix(in oklab, var(--on-band) 17%, var(--band)); --hand-bone: color-mix(in oklab, var(--on-band) 58%, var(--band)); }
+.home-small-hand.is-current { --hand-skin: color-mix(in oklab, var(--accent) 34%, var(--band)); --hand-bone: var(--accent); }
+.home-small-hand circle { fill: transparent; }
+.home-big-hand { --hand-skin: color-mix(in oklab, var(--on-band) 30%, var(--band)); --hand-bone: var(--accent); pointer-events: none; }
+.home-big-hand circle { fill: var(--band); stroke: var(--accent); stroke-width: 3; }
+.home-field figcaption { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; font-size: 14px; }
+.home-field figcaption p { display: flex; flex-wrap: wrap; gap: 0 14px; font-variant-numeric: tabular-nums; }
+.home-field a, .home-method a { color: var(--accent); }
+.home-field button { min-height: 44px; min-width: 72px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--on-band); font: 500 15px var(--font-body); cursor: pointer; }
+.home-field button:hover { background: color-mix(in oklab, var(--on-band) 12%, var(--band)); }
+
+.home-figures { display: grid; gap: 24px; margin: 32px 0 0; padding-top: 32px; border-top: 1px solid color-mix(in oklab, var(--on-band) 25%, var(--band)); }
+.home-figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.home-figures dt { color: color-mix(in oklab, var(--on-band) 80%, var(--band)); font-size: 15px; line-height: 1.4; max-width: 30ch; }
+.home-figures dd { margin: 0; font: 600 clamp(1.9rem, 3.6vw, 3rem)/1.2 var(--font-display); letter-spacing: -0.01em; }
+
+.home-popular { display: grid; gap: 32px; }
+.home-popular-text { display: grid; align-content: center; gap: 20px; }
+.home-popular h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -0.015em; }
+.home-popular-text > p { max-width: 44ch; font-size: 1.0625rem; }
+.home-popular ol { display: grid; max-width: 480px; margin: 0; padding: 0; list-style: none; }
+.home-popular ol a { display: grid; grid-template-columns: 2.5ch 1fr 4ch; align-items: center; gap: 14px; min-height: 44px; color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; }
+.home-popular ol a > :last-child { text-align: end; }
+.home-popular-bar { height: 14px; }
+.home-popular-bar span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--home-class); }
+.home-popular [data-active='true'] strong { text-decoration: underline; text-underline-offset: 4px; }
+.home-popular-chart svg { display: block; width: 100%; height: auto; }
+.home-popular-chart p { margin: 12px auto 0; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.home-popular-chart strong { color: var(--ink); margin-inline-end: 6px; }
+.home-class circle { fill: var(--home-class); transition: fill 0.15s; }
+.home-class path { fill: none; stroke: #f8ecd6; stroke-linecap: round; stroke-linejoin: round; }
+.home-class text { fill: #fff; font-weight: 600; text-anchor: middle; }
+@media (max-width: 759px) { .home-class .is-small { display: none; } }
+/* Without a mouse there is nothing to point with: a tap opens the handshape. */
+@media (hover: none) { .home-popular-chart p { display: none; } }
+.home-class.is-active circle { fill: #6d2f12; }
+.home-popular + .home-section { padding-top: 0; }
+
+.home-tools { display: grid; gap: 40px 24px; margin: 28px 0 0; padding: 0; list-style: none; }
+.home-tool { display: grid; align-content: start; gap: 4px; }
+.home-tool a { display: grid; gap: 4px; color: inherit; text-decoration: none; border-radius: var(--radius); }
+.home-tool h3 { margin-top: 10px; font-size: 1.35rem; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.home-tool a:hover h3 { text-decoration-thickness: 3px; }
+.home-tool a > p { font-size: 1.0625rem; }
+.home-caption { color: var(--ink-2); font-size: 14px; }
+.home-key { display: inline-flex; align-items: center; gap: 6px; margin-inline-end: 14px; }
+.home-preview { height: 220px; border-radius: var(--radius); background: var(--surface-2); overflow: hidden; --hand-skin: var(--muted-mark); --hand-bone: var(--ink); }
+.home-drawing { display: block; width: 100%; height: 100%; }
+.home-strip { display: grid; grid-template-columns: repeat(6, 1fr); align-content: center; height: 100%; padding: 12px; }
+.home-strip svg { width: 100%; max-height: 48px; }
+.home-word { display: grid; grid-template-columns: repeat(2, 1fr); align-content: center; gap: 12px; height: 100%; margin: 0; padding: 12px; list-style: none; font-size: 14px; }
+.home-word svg { width: 76px; }
+.home-word li { display: grid; justify-items: center; gap: 2px; text-align: center; }
+
+.home-method { background: var(--band); color: var(--on-band); }
+.home-steps { --hand-skin: color-mix(in oklab, var(--on-band) 30%, var(--band)); display: grid; gap: 36px 32px; margin: 32px 0 0; padding: 0; list-style: none; }
+.home-steps li { display: grid; align-content: start; gap: 6px; }
+.home-steps svg, .home-counts { width: 100%; max-width: 280px; aspect-ratio: 22 / 16; margin: 0 0 8px; }
+.home-frame { fill: var(--band); stroke: color-mix(in oklab, var(--on-band) 55%, var(--band)); stroke-width: 1.5; }
+.home-joint { fill: var(--accent); }
+.home-step-bones { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.home-counts { display: grid; align-content: center; gap: 10px; font-size: 15px; }
+.home-counts div { display: grid; grid-template-columns: 3.5ch 1fr; gap: 10px; }
+.home-counts dd { display: flex; align-items: center; gap: 8px; margin: 0; font-variant-numeric: tabular-nums; }
+.home-counts dd span { height: 16px; border-radius: 0 3px 3px 0; background: var(--accent); }
+.home-note { margin-top: 36px; }
+
+.home-team { background: var(--home-sand); color: var(--home-dusk); }
+.home-team-groups { display: grid; gap: 40px 24px; margin-top: 32px; }
+.home-team h3 { margin-bottom: 14px; font: 500 1rem var(--font-body); color: var(--home-dusk-2); }
+.home-team ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 24px; margin: 0; padding: 0; list-style: none; }
+.home-team li { display: grid; align-content: start; gap: 10px; font: 600 1.0625rem/1.25 var(--font-display); }
+/* Six photos from six cameras: grey tones multiplied by one sand colour make them a set. */
+.home-team-photo { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--home-tile); isolation: isolate; }
+.home-team-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(1.12); mix-blend-mode: multiply; }
+
+@media (min-aspect-ratio: 2/1) {
+  /* A low, wide window has sky to spare but would cut the horse's legs. */
+  .home-hero-photo { object-position: 47% 45%; }
+}
+
+@media (min-width: 620px) {
+  .home-steps { grid-template-columns: repeat(2, 1fr); }
+  .home-word { grid-template-columns: repeat(4, 1fr); }
+  .home-strip { grid-template-columns: repeat(12, 1fr); gap: 16px 0; }
+  .home-strip svg { max-height: 96px; }
+  .home-word svg { width: 104px; }
+  .home-field figcaption { font-size: 15px; }
+}
+
+@media (min-width: 760px) {
+  .home-figures { grid-template-columns: 5fr 4fr 3fr; }
+  .home-portraits figure { display: grid; align-items: center; }
+  .home-portraits img { width: 64vw; max-width: 1100px; mask-image: linear-gradient(to right, #000 62%, transparent 96%), linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
+  .home-portraits figcaption { position: absolute; inset-inline: 54% 0; padding-block: 0; }
+}
+
+@media (min-width: 900px) {
+  .home-about .home-inner { grid-template-columns: 3fr 8fr; gap: 48px; }
+  .home-explore-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; }
+  .home-popular { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; }
+  .home-tools { grid-template-columns: repeat(12, 1fr); gap: 56px 32px; }
+  .home-tool { grid-column: span 5; }
+  .home-tool.is-wide { grid-column: span 7; }
+  .home-tool.is-full { grid-column: 1 / -1; }
+  .home-preview { height: 280px; }
+  .is-tall .home-preview { height: 380px; }
+  .home-word { grid-template-columns: repeat(2, 1fr); }
+  .home-steps { grid-template-columns: repeat(4, 1fr); }
+  .home-team-groups { grid-template-columns: repeat(6, 1fr); }
+  .home-team-groups > div, .home-team ul { display: grid; grid-template-columns: subgrid; }
+  .home-team-groups > :first-child { grid-column: span 2; }
+  .home-team-groups > :last-child { grid-column: span 4; }
+  .home-team-groups h3, .home-team ul { grid-column: 1 / -1; }
+}
