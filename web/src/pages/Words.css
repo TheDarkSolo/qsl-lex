@@ -1,0 +1,69 @@
+.words-search { display: grid; grid-template-columns: minmax(0, 420px) auto; justify-content: start; align-items: end; gap: 8px 12px; }
+.words-search .button { justify-self: start; }
+.words-search .words-hint { grid-column: 1 / -1; }
+.words-combo { position: relative; }
+.words-combo .input { width: 100%; }
+.words-hint { color: var(--ink-2); font-size: 14px; }
+
+.words-options { position: absolute; z-index: 6; inset: calc(100% + 4px) 0 auto; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: 16px; }
+.words-options li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.words-options li:hover { background: var(--surface-2); }
+.words-options li[aria-selected='true'] { background: var(--surface-2); box-shadow: inset 0 0 0 2px var(--focus); }
+.words-option-word { overflow-wrap: anywhere; }
+.words-option-count { flex: none; color: var(--ink-2); font-size: 14px; }
+.words-message { display: grid; justify-items: start; gap: 10px; padding: 12px; font-size: 14px; }
+
+.words-start, .words-result, .words-unknown { display: grid; gap: 20px; }
+.words-start h3, .words-single h3 { font-size: 1.1rem; }
+.words-letters { display: flex; flex-wrap: wrap; gap: 4px; }
+.words-letters .button { min-width: 44px; padding: 0 8px; }
+.words-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 48px; }
+.words-lists > section { display: grid; align-content: start; gap: 10px; }
+.words-lists ol { margin: 0; padding: 0; list-style: none; }
+.words-lists li { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.words-lists li > span:last-child { flex: none; margin-inline-start: auto; color: var(--ink-2); font-size: 14px; }
+.words-lists svg { flex: none; }
+.words-word { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.words-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+
+.words-result-head { display: grid; gap: 10px; }
+.words-result-head h2, .words-unknown h2 { overflow-wrap: anywhere; }
+.words-headline { font: 500 1.25rem/1.35 var(--font-display); }
+.words-toggle { justify-self: start; }
+
+.words-group { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.words-group-head { display: grid; align-content: start; gap: 6px; }
+.words-group-shape { display: grid; justify-items: start; gap: 4px; color: var(--ink); }
+.words-group-shape h3 { font-size: 1.35rem; text-decoration: underline; text-underline-offset: 3px; }
+.words-group-head strong { font-size: 1.1rem; }
+.words-range { color: var(--ink-2); font-size: 14px; }
+.words-single { display: grid; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+.words-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.words-card { display: grid; align-content: start; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+/* The negative margin keeps the card compact around a link that is easy to hit. */
+.words-language { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; justify-self: start; font-weight: 500; }
+.words-strength { display: grid; gap: 4px; font-size: 14px; }
+.words-meter { display: block; height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; }
+.words-meter span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--series-1); }
+.words-hands, .words-tie { color: var(--ink-2); font-size: 14px; }
+
+.words-shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 4px 0 0; padding: 0; list-style: none; }
+.words-shape { position: relative; display: grid; justify-items: center; padding: 4px 0; border-radius: 6px; color: var(--ink); font-size: 13px; line-height: 1.3; text-decoration: none; }
+.words-shape:hover { background: var(--surface-2); }
+.words-shape:hover .words-shape-name { text-decoration: underline; }
+.words-shape-share { color: var(--ink-2); }
+.words-shape .glyph-missing { font-size: 12px; line-height: 1.1; text-align: center; }
+/* display: none, not opacity, so a hidden tooltip near the edge cannot widen the page. */
+.words-tooltip { display: none; bottom: calc(100% + 4px); left: 0; width: max-content; }
+.words-shapes li:nth-child(n + 3) .words-tooltip { left: auto; right: 0; }
+.words-shape:hover .words-tooltip, .words-shape:focus-visible .words-tooltip { display: block; }
+
+@media (max-width: 720px) {
+  .words-search { grid-template-columns: minmax(0, 1fr) auto; }
+  /* As wide as the page, not only as the field: the numbers need the room. */
+  .words-options { right: auto; width: calc(100vw - 2 * clamp(16px, 4vw, 40px)); }
+  .words-group { grid-template-columns: minmax(0, 1fr); }
+  .words-group-shape { grid-template-columns: auto auto; justify-content: start; align-items: center; gap: 12px; }
+  .words-group-shape svg { width: 72px; height: 72px; }
+}
