@@ -1,0 +1,32 @@
+.about { max-width: 1080px; gap: 0; }
+.about .page-head { padding-block-end: 32px; }
+.about-section { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 12px 40px; padding-block: 28px; border-block-start: 1px solid var(--line); }
+.about-section > h2 { font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+.about-body { display: grid; gap: 16px; align-content: start; }
+
+.about-steps, .about-list { display: grid; gap: 10px; max-width: 70ch; margin: 0; padding-inline-start: 1.3em; }
+.about-steps li::marker { color: var(--ink-2); font-weight: 600; }
+
+.about-shapes { display: grid; gap: 0; max-width: 70ch; margin: 0; }
+.about-shapes div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: center; }
+.about-shapes dt { font-weight: 600; }
+/* Links that stand alone in a list are easy to hit. */
+.about-shapes a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.about-shapes dd { margin: 0; }
+
+.about-table { max-width: 640px; }
+.about-table caption { padding-block-end: 8px; color: var(--ink-2); font-size: 14px; text-align: start; }
+.about-table th, .about-table td { padding-block: 5px; }
+.about-table thead th { color: var(--ink-2); vertical-align: bottom; }
+.about-table tbody th { font-weight: 400; }
+
+.about-review, .about-people { display: grid; gap: 12px; max-width: 70ch; margin: 0; }
+.about-review dt, .about-people dt { font-weight: 600; }
+.about-review dd, .about-people dd { margin: 0; color: var(--ink-2); }
+
+@media (max-width: 760px) {
+  .about-section { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .about-table th, .about-table td { padding-inline: 5px; }
+}
