@@ -1,0 +1,82 @@
+/* Tighter than other pages, so that the drawing fits in the first screen of a laptop. */
+.network-page { gap: 16px; padding-top: clamp(16px, 2vw, 24px); }
+
+.network-figure { display: grid; gap: 10px; margin: 0; }
+.network-figure figcaption { max-width: 110ch; font-size: 14px; color: var(--ink-2); }
+.network-touch-hint { display: none; }
+@media (any-pointer: coarse) { .network-touch-hint { display: inline; } }
+.network-stage { container-type: inline-size; height: clamp(440px, 70vh, 820px); }
+.network-stage > .status { padding: 32px; }
+.network-canvas { width: 100%; height: 100%; touch-action: pan-x pan-y; cursor: grab; }
+.network-canvas:active { cursor: grabbing; }
+.network-canvas-hit { cursor: pointer; }
+.network-stage .tooltip { overflow-wrap: anywhere; }
+
+.network-zoom { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; }
+.network-zoom .button { min-width: 44px; padding: 0 12px; }
+
+.network-search { position: relative; width: min(100%, 260px); }
+.network-options {
+  position: absolute; z-index: 6; top: 100%; left: 0; width: max(100%, 280px); max-width: calc(100vw - 32px);
+  margin: 4px 0 0; padding: 4px; list-style: none; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow);
+}
+.network-options[hidden] { display: none; }
+.network-options li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+.network-options li:hover, .network-options li[aria-selected='true'] { background: var(--surface-2); }
+.network-options li[aria-selected='true'] { box-shadow: inset 3px 0 0 var(--focus); }
+.network-option-word, .network-row-word { flex: 1; overflow-wrap: anywhere; }
+.network-option-language { color: var(--ink-2); }
+.network-no-match { padding: 12px; }
+
+/* The widths and the sheet height are repeated in NetworkCanvas.jsx, which keeps the view clear of the panel. */
+.network-panel {
+  position: absolute; z-index: 4; top: 12px; right: 12px; width: 328px; max-height: calc(100% - 24px); overflow-y: auto;
+  display: grid; gap: 12px; align-content: start; padding: 0 16px 16px; font-size: 15px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.network-panel-head {
+  position: sticky; z-index: 1; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin: 0 -16px; padding: 10px 10px 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.network-panel-head h2 { font-size: 1.3rem; overflow-wrap: anywhere; }
+.network-panel-head .button { flex: none; width: 44px; padding: 0; font-size: 20px; }
+.network-panel h3 { margin-top: 4px; font-size: 15px; }
+.network-panel ul { margin: 0; padding: 0; list-style: none; }
+.network-language { display: flex; align-items: center; gap: 8px; }
+.network-hub-summary { display: flex; gap: 12px; align-items: center; }
+.network-hub-summary > :first-child { flex: none; }
+
+.network-panel .network-shapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.network-shape, .network-row, .network-link { border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.network-shape {
+  display: grid; justify-items: center; gap: 2px; width: 100%; padding: 8px 4px;
+  border: 1px solid var(--line); border-radius: 8px; font-size: 13px;
+}
+.network-shape span { color: var(--ink-2); }
+.network-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 8px;
+  border-radius: 6px; font-size: 14px; text-align: start;
+}
+.network-row span:last-child { color: var(--ink-2); }
+.network-partners .network-row { justify-content: space-between; }
+.network-shape:hover, .network-row:hover { background: var(--surface-2); }
+.network-link { min-width: 44px; min-height: 44px; padding: 0; color: var(--link); text-align: start; text-decoration: underline; }
+
+.network-table { display: grid; gap: 8px; margin-top: 16px; }
+/* The buttons already give each row its height. */
+.network-table tbody :is(th, td) { padding-block: 0; }
+.network-table h2 { font-size: 1.3rem; }
+.network-table p { font-size: 14px; color: var(--ink-2); }
+
+.network-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; font-size: 14px; }
+
+@media (max-width: 767px) {
+  .network-stage { height: clamp(440px, 72vh, 720px); }
+  .network-search { width: 100%; }
+}
+
+/* A bottom sheet when there is no room beside the graph. */
+@container (max-width: 719px) {
+  .network-panel { inset: auto 0 0; width: auto; max-height: 55%; border-width: 1px 0 0; border-radius: var(--radius) var(--radius) 0 0; }
+}
