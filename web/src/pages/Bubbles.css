@@ -1,0 +1,74 @@
+.bubbles-content { display: grid; gap: 20px; transition: opacity 0.2s; }
+.bubbles-content[aria-busy='true'] { opacity: 0.6; }
+
+.bubbles-charts { display: grid; gap: 20px; }
+@media (min-width: 760px) {
+  .bubbles-charts[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Three columns need more room, or a tooltip would be wider than its chart. */
+@media (min-width: 1000px) {
+  .bubbles-charts[data-count='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Visible, because a tooltip may be taller than the space left inside its panel. */
+.bubbles-panel { container-type: inline-size; overflow: visible; }
+.bubbles-panel.is-front { z-index: 1; }
+.bubbles-panel-body { display: grid; gap: 16px; padding: 16px; }
+.bubbles-panel-head { display: grid; gap: 4px; align-content: start; }
+.bubbles-panel-head h2 { display: flex; align-items: center; gap: 10px; font-size: 1.25rem; }
+.bubbles-panel-head p { font-size: 14px; color: var(--ink-2); }
+.bubbles-plot { position: relative; width: 100%; max-width: 620px; aspect-ratio: 1; margin: 0 auto; }
+.bubbles-plot > svg { overflow: visible; }
+
+/* One language on a wide screen: the chart on the left, the text beside it. */
+@container (min-width: 760px) {
+  .bubbles-panel-body {
+    grid-template: 'plot head' auto 'plot top' 1fr / minmax(0, 1fr) minmax(240px, 340px);
+    gap: 24px 40px;
+    padding: 24px 32px;
+  }
+  .bubbles-panel-head { grid-area: head; }
+  .bubbles-plot { grid-area: plot; }
+  .bubbles-top { grid-area: top; }
+}
+
+.bubbles-bubble { outline: none; cursor: pointer; animation: bubbles-in 0.4s; transition: transform 0.6s, opacity 0.15s; }
+.bubbles-bubble > circle {
+  fill: color-mix(in srgb, var(--bubble-color) 26%, var(--surface));
+  stroke: var(--bubble-color);
+  stroke-width: 1;
+  transition: r 0.6s, fill 0.15s;
+}
+.bubbles-bubble text { fill: var(--ink); font-family: var(--font-body); font-weight: 600; text-anchor: middle; transition: transform 0.6s, font-size 0.6s; }
+.bubbles-glyph { color: var(--ink); transition: transform 0.6s; }
+.bubbles-bubble.is-dim { opacity: 0.55; }
+.bubbles-bubble.is-active > circle { fill: color-mix(in srgb, var(--bubble-color) 45%, var(--surface)); stroke: var(--ink); stroke-width: 2.5; }
+.bubbles-bubble:focus-visible > circle { stroke: var(--focus); stroke-width: 4; }
+@keyframes bubbles-in { from { opacity: 0; } }
+
+.bubbles-tooltip { display: grid; grid-template-columns: 56px 1fr; gap: 2px 12px; }
+.bubbles-tooltip > :first-child { grid-row: 1 / 3; }
+.bubbles-tooltip strong { font-size: 16px; }
+.bubbles-tooltip ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bubbles-tooltip li { display: flex; gap: 8px; font-size: 13px; line-height: 1.35; }
+.bubbles-tooltip .swatch { margin-top: 3px; }
+
+.bubbles-top h3 { margin-bottom: 8px; font-size: 1rem; }
+.bubbles-top ol { margin: 0; padding: 0; list-style: none; }
+.bubbles-top li + li { border-top: 1px solid var(--line); }
+.bubbles-top a { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 4px 8px; color: var(--ink); text-decoration: none; }
+.bubbles-top a.is-active { background: var(--surface-2); }
+.bubbles-top-name { flex: 1; font-weight: 600; }
+.bubbles-top-share { font-variant-numeric: tabular-nums; }
+
+.bubbles-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 500px) { .bubbles-key > :first-child { flex-basis: 100%; } }
+.bubbles-key-item { display: flex; align-items: center; gap: 6px; }
+.bubbles-key circle { fill: var(--surface-2); stroke: var(--ink-2); }
+.bubbles-note { font-size: 14px; color: var(--ink-2); }
+
+.bubbles-table thead th { vertical-align: bottom; }
+/* The handshape name stays in view while the numbers scroll sideways on a phone. */
+.bubbles-table tr > :first-child { position: sticky; left: 0; background: var(--bg); }
+.bubbles-table .swatch { display: inline-block; }
+.bubbles-table td { white-space: nowrap; }
