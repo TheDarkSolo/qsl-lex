@@ -1,0 +1,57 @@
+.similarity-note { padding: 14px 18px; border-left: 4px solid var(--accent); background: var(--surface-2); }
+.similarity-note p { max-width: 90ch; }
+.similarity-layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+.similarity-panel, .similarity-main { display: grid; gap: 12px; }
+.similarity-panel h3 { margin-top: 8px; font-size: 1rem; }
+.similarity-hint { font-size: 14px; color: var(--ink-2); }
+
+.similarity-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.similarity-list a { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; align-content: center; min-height: 44px; padding: 5px 6px; border-radius: 6px; color: var(--ink); font-size: 14px; line-height: 1.3; text-decoration: none; }
+.similarity-list a:hover { background: var(--surface-2); }
+.similarity-list a:hover .similarity-name { text-decoration: underline; }
+.similarity-value { font-variant-numeric: tabular-nums; }
+.similarity-bar { grid-column: 1 / -1; height: 8px; background: var(--grid); border-radius: 0 4px 4px 0; }
+.similarity-bar span { display: block; height: 100%; background: var(--series-1); border-radius: inherit; }
+
+.similarity-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--ink-2); }
+.similarity-scale, .similarity-same { display: inline-flex; align-items: center; gap: 8px; }
+.similarity-scale { max-width: 100%; white-space: nowrap; }
+.similarity-scale > span { flex: none; }
+.similarity-scale > .similarity-gradient { flex: 0 1 120px; width: 120px; height: 12px; border-radius: 3px; background: linear-gradient(to right in oklab, var(--seq-low), var(--seq-high)); }
+.similarity-same-swatch { width: 14px; height: 14px; border: 1px solid var(--line); }
+
+.similarity-matrix { --label: 172px; --cell: 18px; position: relative; }
+/* Keeps a focused cell clear of the sticky labels when the browser scrolls it into view. */
+.similarity-scroll { overflow: auto; scroll-padding: 160px 8px 8px calc(var(--label) + 8px); }
+.similarity-scroll table { table-layout: fixed; min-width: calc(var(--label) + var(--columns) * (var(--cell) + 1px)); border-collapse: separate; border-spacing: 1px; font-size: 12px; }
+.similarity-scroll table.has-numbers { --cell: 40px; }
+.similarity-scroll th, .similarity-scroll td { padding: 0; border: 0; }
+/* The shadow covers the gap around a label, where scrolled cells would show through. */
+.similarity-scroll th { background: var(--surface); box-shadow: 0 0 0 1px var(--surface); color: var(--ink-2); font-weight: 400; cursor: pointer; }
+.similarity-scroll th:hover, .similarity-scroll tr:hover > th[scope='row'] { color: var(--ink); text-decoration: underline; }
+.similarity-scroll .is-selected, .similarity-scroll tr.is-selected > th { color: var(--ink); font-weight: 700; }
+.similarity-scroll tbody th { position: sticky; left: 0; z-index: 1; padding: 0 6px 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.similarity-scroll thead th { position: sticky; top: 0; z-index: 2; height: 158px; vertical-align: bottom; }
+.similarity-scroll thead th span { writing-mode: vertical-rl; }
+.similarity-scroll thead th > span { display: block; margin: 0 auto; padding: 4px 0; transform: rotate(180deg); white-space: nowrap; line-height: 1.2; }
+.similarity-corner { position: sticky; top: 0; left: 0; z-index: 3; width: var(--label); background: var(--surface); box-shadow: 0 0 0 1px var(--surface); }
+.similarity-scroll tbody td { height: 19px; background: color-mix(in oklab, var(--seq-high) var(--level), var(--seq-low)); cursor: pointer; }
+.similarity-scroll tbody td:hover { outline: 2px solid var(--ink); outline-offset: -1px; }
+.similarity-scroll tbody .is-same, .similarity-same-swatch { background: linear-gradient(to top right, var(--surface) 45%, var(--muted-mark) 45% 55%, var(--surface) 55%); }
+.similarity-scroll tr.is-selected > :is(th, td) { box-shadow: 0 -1px var(--ink), 0 1px var(--ink); }
+/* Two tones, because no single colour stands out from the whole scale. */
+.similarity-scroll tbody tr > td:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; box-shadow: inset 0 0 0 2px var(--surface); }
+.similarity-scroll .has-numbers tbody td { height: 28px; background: none; text-align: center; font-variant-numeric: tabular-nums; }
+
+.similarity-tip { width: 220px; transform: translate(-50%, calc(-100% - 8px)); line-height: 1.4; }
+.similarity-tip.is-below { transform: translate(-50%, 8px); }
+.similarity-tip-note { margin-top: 4px; color: var(--ink-2); }
+
+.similarity-method { display: grid; gap: 10px; }
+
+@media (max-width: 960px) {
+  .similarity-layout { grid-template-columns: minmax(0, 1fr); }
+  .similarity-matrix { --label: 160px; --cell: 26px; }
+  .similarity-scroll { max-height: 80vh; }
+  .similarity-scroll tbody td { height: 27px; }
+}
