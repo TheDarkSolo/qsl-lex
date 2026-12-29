@@ -5,7 +5,7 @@ import { formatNumber, formatPercent } from '../lib/format.js';
 import { useHandshapePath, usePagePath } from '../lib/links.js';
 import './About.css';
 
-// The classes drawn in the team's 2024 presentation, described from those drawings.
+// The classes drawn in the project's 2024 presentation, described from those drawings.
 const ILLUSTRATED = [
   ['ek', 'Flat upright hand, four fingers together, thumb across the palm'],
   ['eka', 'Fingers together, bent at the knuckles'],
@@ -102,7 +102,7 @@ export default function About() {
         <p>
           A sign combines a handshape with a place, a movement and more. QSL-LEX looks at the handshape only.
           It shows which handshapes each sign language uses, how often, and in which words, so that languages can be
-          compared. The team set out to help people with hearing loss in Kazakhstan by finding similarities between
+          compared. The project set out to help people with hearing loss in Kazakhstan by finding similarities between
           sign languages.
         </p>
       </Section>
@@ -127,12 +127,12 @@ export default function About() {
             draws the charts from the counts.
           </li>
         </ol>
-        <p>The source data came from the research group. A labelled hand is one hand in one frame, not one sign.</p>
+        <p>The source data was supplied to the project in 2023. A labelled hand is one hand in one frame, not one sign.</p>
       </Section>
 
       <Section title="What a handshape class is">
         <p>
-          A class is a hand position. The team’s 2024 presentation illustrated four of them:
+          A class is a hand position. The project’s 2024 presentation illustrated four of them:
         </p>
         <dl className="about-shapes">
           {ILLUSTRATED.map(([id, description]) => (
@@ -213,19 +213,6 @@ export default function About() {
           <div>
             <dt>No information on what the classes represent</dt>
             <dd>Classes are now drawn as hand skeletons taken from the data.</dd>
-          </div>
-        </dl>
-      </Section>
-
-      <Section title="People">
-        <dl className="about-people">
-          <div>
-            <dt>Team</dt>
-            <dd>Nurtore Amangeldi, Aslanbay Myrkalykov, Yerslan Shakenov, Ayan Zhapsar</dd>
-          </div>
-          <div>
-            <dt>Supervisors</dt>
-            <dd>Anara Sandygulova, Medet Mukushev</dd>
           </div>
         </dl>
       </Section>

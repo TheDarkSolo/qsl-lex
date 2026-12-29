@@ -120,13 +120,7 @@ export default function Layout({ children }) {
       <footer className="layout-footer">
         <div className="layout-footer-inner">
           <p>QSL-LEX. A Nazarbayev University senior project.</p>
-          {/* The home page ends with the team already. */}
-          {section && (
-            <p>
-              Team: Nurtore Amangeldi, Aslanbay Myrkalykov, Yerslan Shakenov, Ayan Zhapsar.
-              Supervisors: Anara Sandygulova, Medet Mukushev.
-            </p>
-          )}
+          <p>Author: Nurtore Amangeldi</p>
           <p>
             <a href="https://github.com/TheDarkSolo/qsl-lex">Source code on GitHub</a>
           </p>

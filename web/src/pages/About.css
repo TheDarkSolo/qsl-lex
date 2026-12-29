@@ -20,9 +20,9 @@
 .about-table thead th { color: var(--ink-2); vertical-align: bottom; }
 .about-table tbody th { font-weight: 400; }
 
-.about-review, .about-people { display: grid; gap: 12px; max-width: 70ch; margin: 0; }
-.about-review dt, .about-people dt { font-weight: 600; }
-.about-review dd, .about-people dd { margin: 0; color: var(--ink-2); }
+.about-review { display: grid; gap: 12px; max-width: 70ch; margin: 0; }
+.about-review dt { font-weight: 600; }
+.about-review dd { margin: 0; color: var(--ink-2); }
 
 @media (max-width: 760px) {
   .about-section { grid-template-columns: minmax(0, 1fr); }
