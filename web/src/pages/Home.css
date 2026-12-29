@@ -83,7 +83,7 @@
 .home-big-hand circle { fill: var(--band); stroke: var(--accent); stroke-width: 3; }
 .home-field figcaption { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; font-size: 14px; }
 .home-field figcaption p { display: flex; flex-wrap: wrap; gap: 0 14px; font-variant-numeric: tabular-nums; }
-.home-field a, .home-method a { color: var(--accent); }
+.home-field a, .home-method a, .home-aside a { color: var(--accent); }
 .home-field button { min-height: 44px; min-width: 72px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--on-band); font: 500 15px var(--font-body); cursor: pointer; }
 .home-field button:hover { background: color-mix(in oklab, var(--on-band) 12%, var(--band)); }
 
