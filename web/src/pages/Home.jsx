@@ -164,8 +164,9 @@ function Explore({ index, error, loading, retry }) {
             </h2>
             <p>See which hand forms each language uses most, and which words and languages share them.</p>
             <p className="home-aside">
-              One of the sets is International Signs. There is no Kazakh set yet, because that needs videos of Kazakh
-              signs for words. The letters are here: <Link to={pagePath('/alphabet')}>see the Kazakh alphabet</Link>.
+              One of the sets is International Signs. Kazakh is not among them and has pages of its own:{' '}
+              <Link to={pagePath('/kazakh')}>Kazakh words</Link> and the{' '}
+              <Link to={pagePath('/alphabet')}>Kazakh alphabet</Link>.
             </p>
             <p>
               <Link className="button button-primary" to={pagePath('/handshapes')}>

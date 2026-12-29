@@ -54,7 +54,7 @@ test('keeps the text when the numbers fail to load, and can try again', async ()
   vi.stubGlobal('fetch', fetch);
   show();
   expect(await screen.findByRole('alert')).toBeInTheDocument();
-  expect(screen.getByText('There is no Kazakh language set.')).toBeInTheDocument();
+  expect(screen.getByText(/^Kazakh is not one of the/)).toBeInTheDocument();
   await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
   expect(await screen.findByRole('table')).toBeInTheDocument();
 });
