@@ -1,0 +1,20 @@
+.alphabet-note { padding: 12px 16px; border-inline-start: 4px solid var(--accent); background: var(--surface-2); }
+.alphabet-section { display: grid; gap: 16px; margin-block-start: 8px; }
+.alphabet-section svg { display: block; width: 100%; height: auto; fill: var(--ink); }
+
+.alphabet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.alphabet-grid li { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-align: center; }
+.alphabet-grid svg { max-width: 96px; }
+.alphabet-grid strong { font: 600 24px/1.2 var(--font-body); }
+.alphabet-grid span { color: var(--ink-2); font-size: 13px; }
+
+.alphabet-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.alphabet-pairs li { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.alphabet-pairs figure { display: grid; justify-items: center; gap: 4px; margin: 0; }
+.alphabet-pairs svg { max-width: 88px; }
+.alphabet-pairs figcaption { font: 600 20px/1.2 var(--font-body); }
+.alphabet-pairs p { grid-column: 1 / -1; color: var(--ink-2); font-size: 14px; text-align: center; }
+
+.alphabet-section summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); cursor: pointer; }
+.alphabet-section caption { padding-block: 8px; color: var(--ink-2); text-align: start; }
+.alphabet-section table { max-width: 640px; }
