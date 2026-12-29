@@ -22,11 +22,11 @@ from .aggregate import align_hands, slugify
 from .classifier import MIN_CONFIDENCE, load_model
 from .dataset import find_labelled_files, read_labelled
 from .keypoints import FEATURES, N_LANDMARKS
-from .similarity import similarity_matrix
 
 # A list of handshape shares is rough when it comes from fewer words. See docs/DATA.md.
 MIN_SET_WORDS = 1000
 MIN_SHARED_WORDS = 100
+SMALL_SET_DRAWS = 5
 TOP_HANDSHAPES = 3
 CHUNK = 50_000
 COUNT_COLUMNS = ["language", "word", "class", "n"]
@@ -99,8 +99,8 @@ def compare_use(kazakh: pd.DataFrame, sources: pd.DataFrame, rounds: int, seed: 
 
     ``margin`` is half the width of the middle 95% of the values when the Kazakh words are drawn
     again at random. Such draws repeat some words and miss others, which lowers every value a
-    little, so the limits themselves would mislead. ``first`` is the share of draws in which the
-    set is the most similar one. ``typical`` is the median over all pairs of large source sets.
+    little, so the limits themselves would mislead. ``typical`` is the median over the pairs of
+    large source sets, with one set of each pair cut to as many words as the Kazakh set has.
     """
     words = sources.groupby("language")["word"].nunique()
     languages = sorted(words[words >= MIN_SET_WORDS].index)
@@ -127,22 +127,42 @@ def compare_use(kazakh: pd.DataFrame, sources: pd.DataFrame, rounds: int, seed: 
         ]
     )
     low, high = np.quantile(draws, [0.025, 0.975], axis=0)
-    first = np.bincount(draws.argmax(axis=1), minlength=len(languages)) / rounds
     order = np.argsort(-value, kind="stable")
-    pairs = similarity_matrix(table)[np.triu_indices(len(languages), 1)]
+    typical = _typical_similarity(sources, languages, classes, table, len(by_word), rng)
     return {
-        "typical": round(float(np.median(pairs)), 3),
+        "typical": round(typical, 3),
         "sets": [
             {
                 "id": slugify(languages[i]),
                 "name": languages[i],
                 "similarity": round(float(value[i]), 3),
                 "margin": round(float(high[i] - low[i]) / 2, 3),
-                "first": round(float(first[i]), 3),
             }
             for i in order
         ],
     }
+
+
+def _typical_similarity(
+    sources: pd.DataFrame,
+    languages: list[str],
+    classes: list[str],
+    table: np.ndarray,
+    n_words: int,
+    rng: np.random.Generator,
+) -> float:
+    values = []
+    for i, language in enumerate(languages):
+        by_word = (
+            sources[sources["language"] == language]
+            .pivot_table(index="word", columns="class", values="n", aggfunc="sum", fill_value=0)
+            .reindex(columns=classes, fill_value=0)
+            .to_numpy(dtype=float)
+        )
+        for _ in range(SMALL_SET_DRAWS):
+            rows = rng.choice(len(by_word), min(n_words, len(by_word)), replace=False)
+            values.append(np.delete(_similarity_to(by_word[rows].sum(axis=0), table), i))
+    return float(np.median(values))
 
 
 def _similarity_to(counts: np.ndarray, table: np.ndarray) -> np.ndarray:

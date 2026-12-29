@@ -76,8 +76,7 @@ def test_similar_sets_are_ranked_and_small_sets_left_out(monkeypatch):
     result = kazakh.compare_use(own, sources, rounds=50, seed=1)
     assert [item["name"] for item in result["sets"]] == ["Near", "Far"]
     assert 0 < result["sets"][0]["margin"] < 0.5
-    assert sum(item["first"] for item in result["sets"]) == pytest.approx(1)
-    # Two sets make one pair, and they have a tenth of their hands in common.
+    # Two sets of two words, as many as the Kazakh set has, so nothing is cut.
     assert result["typical"] == pytest.approx(
         similarity_matrix([[9, 1, 0], [0, 1, 9]])[0, 1], abs=1e-3
     )
