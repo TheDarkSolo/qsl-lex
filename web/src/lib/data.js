@@ -29,6 +29,7 @@ export const loadLetter = (letter) => loadJson(`words/${letter}.json`);
 export const loadSimilarity = () => loadJson('similarity.json');
 export const loadFindings = () => loadJson('findings.json');
 export const loadAlphabet = () => loadJson('alphabet.json');
+export const loadKazakh = () => loadJson('kazakh.json');
 export const clearCache = () => cache.clear();
 
 /**
