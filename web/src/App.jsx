@@ -11,6 +11,7 @@ const Network = lazy(() => import('./pages/Network.jsx'));
 const Similarity = lazy(() => import('./pages/Similarity.jsx'));
 const Handshapes = lazy(() => import('./pages/Handshapes.jsx'));
 const Words = lazy(() => import('./pages/Words.jsx'));
+const Alphabet = lazy(() => import('./pages/Alphabet.jsx'));
 const Findings = lazy(() => import('./pages/Findings.jsx'));
 const About = lazy(() => import('./pages/About.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/handshapes" element={<Handshapes />} />
             <Route path="/handshapes/:id" element={<Handshapes />} />
             <Route path="/words" element={<Words />} />
+            <Route path="/alphabet" element={<Alphabet />} />
             <Route path="/findings" element={<Findings />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />

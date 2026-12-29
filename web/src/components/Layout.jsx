@@ -10,6 +10,7 @@ const PAGES = [
   ['similarity', 'Similarity'],
   ['handshapes', 'Handshapes'],
   ['words', 'Words'],
+  ['alphabet', 'Alphabet'],
   ['findings', 'Findings'],
   ['about', 'About'],
 ];
