@@ -6,7 +6,7 @@ The code is in `pipeline/qsl_lex/classifier.py`, and all scores are in [model-me
 ## What it is for
 
 - It labels the hands of new videos, so that the pipeline can run from a video to the web application.
-- **It did not make the data of the web application.** Those labels came with the source files, from the classifier of the supervisors' research group.
+- **It did not make the data of the web application.** Those labels came with the source files.
 
 ## What the scores mean
 

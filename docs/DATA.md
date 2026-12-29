@@ -12,7 +12,7 @@ Keypoints of sign videos from [Spread the Sign](https://www.spreadthesign.com), 
 | Keypoint files | `a_dataset.csv` to `z_dataset.csv` | One row per detected hand per frame, no label |
 | Labelled files | `a_dataset_labeled.csv` to `z_dataset_labeled.csv` | The same rows with `class` and `conf` in front |
 
-A file holds the words that start with its letter. The labels were made by the group's classifier, not by human annotators.
+A file holds the words that start with its letter. The labels were made by a classifier, not by human annotators.
 
 ### Rights
 
