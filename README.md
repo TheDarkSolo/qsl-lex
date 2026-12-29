@@ -17,6 +17,7 @@ A handshape is the form of the hand in a sign: which fingers are open, bent or t
 - **Similarity**: see which sets use handshapes with similar frequency.
 - **Handshapes**: look at a hand skeleton for a class and see where the class is used.
 - **Words**: look up a word and see its handshapes in each set that has it.
+- **Alphabet**: see the outlines of 41 letters of the Kazakh manual alphabet. They come from another source and are not part of the comparison.
 - **Findings**: read what the data shows, with the checks behind each result.
 
 The address of a page keeps the selected sets and filters, so you can share a view as a link.
@@ -100,7 +101,7 @@ qsl-lex export data/labelled ../web/public/data
 | `web/` | the React application |
 | `web/public/data/` | the JSON files that the application reads |
 | `pipeline/` | the `qsl_lex` Python package and its tests |
-| `docs/` | architecture, data, findings and model reports, and screenshots |
+| `docs/` | architecture, data, findings, model and alphabet reports, and screenshots |
 | `.github/workflows/` | checks for every push, and a manual deploy |
 
 ## Data
@@ -116,11 +117,11 @@ qsl-lex export data/labelled ../web/public/data
 
 A labelled hand is one hand found in one video frame, not one sign. The numbers are the totals in `web/public/data/index.json`. The source is keypoints of [Spread the Sign](https://www.spreadthesign.com) videos.
 
-The repository holds only counts and one sample hand skeleton for each class. It has no videos and no raw keypoint files. The names of sets and classes are those of the source data. The [data report](docs/DATA.md) covers duplicates, set sizes and other checks.
+The repository holds only counts and one sample hand skeleton for each class. It has no videos and no raw keypoint files. The outlines of the Kazakh letters are made from [QazSL](https://doi.org/10.5281/zenodo.22830162), licence CC BY 4.0, and are described in the [alphabet report](docs/ALPHABET.md). The names of sets and classes are those of the source data. The [data report](docs/DATA.md) covers duplicates, set sizes and other checks.
 
 ## Limits
 
-- **No Kazakh data yet.** The project started from Kazakh Sign Language, but the dataset has no Kazakh set.
+- **No Kazakh word set yet.** The project started from Kazakh Sign Language, but the dataset has no Kazakh set. The app shows the Kazakh alphabet only, and letters cannot be compared with signs for words.
 - **Labels made by a model.** The labels were not made by human annotators. Some can be wrong, and agreement with them does not measure accuracy.
 - **Class names.** A class is a hand position. The team's 2024 presentation illustrated four of them (EK, EKA, GK and HK). The naming scheme of the other 79 is not documented. The app shows one sample skeleton for each class. A sample is one real hand, not a definition.
 - **Sets of very different size.** Seven sets have fewer than 1,000 words, and the smallest, Spanish (Chile), has 43. Results for small sets are less certain.
@@ -149,4 +150,4 @@ The web application and the pipeline in this repository were written in December
 
 ## Licence
 
-No licence has been chosen for this repository yet, and the data belongs to its owners.
+No licence has been chosen for this repository yet, and the data belongs to its owners. The Kazakh letters are adapted from QazSL by Nurbol Beisov, Vladimir Jotsov and Nurassyl Kerimbayev, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
