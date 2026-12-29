@@ -3,8 +3,8 @@ import { image } from './images.js';
 import { usePagePath } from './usePagePath.js';
 
 /**
- * The photograph the project started with. The text stays in the sky and the button in the grass,
- * so that nothing covers the rider and the flock.
+ * The photograph the project started with. The text is in the middle of the screen, and the photo is
+ * moved down so that the rider stays below it.
  */
 export default function Hero({ onContinue }) {
   const pagePath = usePagePath();
@@ -16,7 +16,7 @@ export default function Hero({ onContinue }) {
         <img
           className="home-hero-photo"
           srcSet={`${image('steppe-1120')} 1120w, ${image('steppe')} 1680w`}
-          sizes="max(100vw, 150vh)"
+          sizes="max(100vw, 209vh)"
           src={image('steppe')}
           width="1680"
           height="1118"
