@@ -3,7 +3,7 @@ import { loadAlphabet, useAsync } from '../lib/data.js';
 import { formatNumber, formatPercent } from '../lib/format.js';
 import './Alphabet.css';
 
-const METHOD = 'https://github.com/TheDarkSolo/signLanguage/blob/main/docs/ALPHABET.md';
+const METHOD = 'https://github.com/TheDarkSolo/qsl-lex/blob/main/docs/ALPHABET.md';
 const PAIRS = 6;
 
 const percent = (share) => formatPercent(100 * share);

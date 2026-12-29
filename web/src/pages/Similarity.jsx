@@ -13,7 +13,7 @@ import './Similarity.css';
 const CLOSEST = 8;
 const FARTHEST = 5;
 const RELIABILITY_TEST =
-  'https://github.com/TheDarkSolo/signLanguage/blob/main/docs/DATA.md#small-sets-and-similarity';
+  'https://github.com/TheDarkSolo/qsl-lex/blob/main/docs/DATA.md#small-sets-and-similarity';
 
 function Neighbours({ rows, selected, languages, label }) {
   return (

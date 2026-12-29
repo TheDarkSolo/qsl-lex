@@ -11,7 +11,7 @@ import { useHandshapePath, usePagePath, useWordPath } from '../lib/links.js';
 import { seriesColor } from '../lib/selection.js';
 import './Findings.css';
 
-const METHOD = 'https://github.com/TheDarkSolo/signLanguage/blob/main/docs/FINDINGS.md';
+const METHOD = 'https://github.com/TheDarkSolo/qsl-lex/blob/main/docs/FINDINGS.md';
 
 const percent = (share) => formatPercentFine(100 * share);
 const times = (ratio) => ratio.toFixed(2);
