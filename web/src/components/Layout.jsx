@@ -128,7 +128,7 @@ export default function Layout({ children }) {
             </p>
           )}
           <p>
-            <a href="https://github.com/TheDarkSolo/signLanguage">Source code on GitHub</a>
+            <a href="https://github.com/TheDarkSolo/qsl-lex">Source code on GitHub</a>
           </p>
         </div>
       </footer>

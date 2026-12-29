@@ -196,7 +196,7 @@ export default function About() {
         </ul>
         <p>
           The{' '}
-          <a href="https://github.com/TheDarkSolo/signLanguage/blob/main/docs/DATA.md">data quality report</a> has the
+          <a href="https://github.com/TheDarkSolo/qsl-lex/blob/main/docs/DATA.md">data quality report</a> has the
           numbers and the method behind each of them.
         </p>
       </Section>
