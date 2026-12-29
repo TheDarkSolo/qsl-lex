@@ -2,6 +2,8 @@
 
 QSL-LEX is a web application and a Python pipeline for comparing the handshapes used in 36 sign language sets.
 
+**Open the site: [thedarksolo.github.io/qsl-lex](https://thedarksolo.github.io/qsl-lex/)**
+
 A handshape is the form of the hand in a sign: which fingers are open, bent or touching. A computer model sorted the hands into 83 groups, called classes. Short codes such as `ej` are the names of these classes. A set holds the signs that the source data keeps under one name, for example Turkish. It is not always a separate language: there are five Spanish sets from different countries and one set called International Signs.
 
 ![Home page](docs/screenshots/home.png)
@@ -102,7 +104,7 @@ qsl-lex export data/labelled ../web/public/data
 | `web/public/data/` | the JSON files that the application reads |
 | `pipeline/` | the `qsl_lex` Python package and its tests |
 | `docs/` | architecture, data, findings, model and alphabet reports, and screenshots |
-| `.github/workflows/` | checks for every push, and a manual deploy |
+| `.github/workflows/` | checks for every push, then the deploy of the site |
 
 ## Data
 
@@ -130,12 +132,9 @@ The repository holds only counts and one sample hand skeleton for each class. It
 
 ## Deploying to GitHub Pages
 
-The deploy workflow runs only by hand, because Pages is not turned on for this repository yet.
+The site is published again after every push to `main`, as soon as the checks pass. To publish it by hand, open **Actions > Deploy to GitHub Pages** and choose **Run workflow** on the `main` branch.
 
-1. Open **Settings > Pages** and set **Source** to **GitHub Actions**.
-2. Open **Actions > Deploy to GitHub Pages** and choose **Run workflow** on the `main` branch.
-
-The address of the site appears in the finished run.
+In a copy of this repository, first open **Settings > Pages** and set **Source** to **GitHub Actions**.
 
 ## History and credits
 
