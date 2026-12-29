@@ -1,5 +1,5 @@
 /**
- * The four classes drawn on the slide "What are the classes of words?" of the team's 2024
+ * The four classes drawn on the slide "What are the classes of words?" of the project's 2024
  * presentation, described in words. No other class name has a documented meaning.
  */
 const DRAWN = {

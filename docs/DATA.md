@@ -5,7 +5,7 @@ All figures were computed in December 2026 from the source files. Each section s
 
 ## Source
 
-Keypoints of sign videos from [Spread the Sign](https://www.spreadthesign.com), prepared by the supervisors' research group in 2023.
+Keypoints of sign videos from [Spread the Sign](https://www.spreadthesign.com), supplied to the project in 2023.
 
 | Folder | Files | Content |
 |---|---|---|
@@ -43,7 +43,7 @@ The format of `index.json`, `languages/`, `words/` and `similarity.json` is in [
 
 ### Handshape classes
 
-A class is a hand position. The team's 2024 presentation illustrated four classes:
+A class is a hand position. The project's 2024 presentation illustrated four classes:
 
 | Class | Hand position in the presentation | Records | Distinct words |
 |---|---|---:|---:|

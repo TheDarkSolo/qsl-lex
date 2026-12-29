@@ -125,7 +125,7 @@ The repository holds only counts and one sample hand skeleton for each class. It
 
 - **No Kazakh word set yet.** The project started from Kazakh Sign Language, but the dataset has no Kazakh set. The app shows the Kazakh alphabet only, and letters cannot be compared with signs for words.
 - **Labels made by a model.** The labels were not made by human annotators. Some can be wrong, and agreement with them does not measure accuracy.
-- **Class names.** A class is a hand position. The team's 2024 presentation illustrated four of them (EK, EKA, GK and HK). The naming scheme of the other 79 is not documented. The app shows one sample skeleton for each class. A sample is one real hand, not a definition.
+- **Class names.** A class is a hand position. The project's 2024 presentation illustrated four of them (EK, EKA, GK and HK). The naming scheme of the other 79 is not documented. The app shows one sample skeleton for each class. A sample is one real hand, not a definition.
 - **Sets of very different size.** Seven sets have fewer than 1,000 words, and the smallest, Spanish (Chile), has 43. Results for small sets are less certain.
 - **Words starting with X are missing.** The labelled file for X was a copy of the file for Z, so it is left out.
 - **Hand form only.** The data does not describe movement, place on the body or facial expression, so similar handshape use does not mean that two languages are related.
@@ -136,16 +136,11 @@ The site is published again after every push to `main`, as soon as the checks pa
 
 In a copy of this repository, first open **Settings > Pages** and set **Source** to **GitHub Actions**.
 
-## History and credits
+## History
 
-QSL-LEX began as a senior project (CSCI 408) at Nazarbayev University.
+QSL-LEX began as a senior project (CSCI 408) at Nazarbayev University. The source data was supplied to the project in 2023. The first version, a landing page and D3 charts, was built in 2023-24. The home page follows that landing page, with new code. A React prototype and later D3 charts were made in separate repositories.
 
-- **Team:** Nurtore Amangeldi, Aslanbay Myrkalykov, Yerslan Shakenov, Ayan Zhapsar
-- **Supervisors:** Anara Sandygulova, Medet Mukushev
-
-The research group supplied the source data. The team built the first version, a landing page and D3 charts, in 2023-24. The home page follows that landing page, with new code. A React prototype and later D3 charts were made in separate repositories.
-
-The web application and the pipeline in this repository were written in December 2026.
+The web application and the pipeline in this repository were written by Nurtore Amangeldi in December 2026.
 
 ## Licence
 
