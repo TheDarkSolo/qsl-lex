@@ -48,6 +48,16 @@ Each word is `[word, frames, [[handshapeIndex, frames], ...]]`: up to five hands
 
 `findings.json` holds the numbers of the Findings page: one object per result (`common`, `agreement`, `words`, `neighbours`, `spoken`, `frequency`, `unusual`), each with its `checks`, plus `settings` and the list of compared `pairs`. It comes from `python -m qsl_lex.findings`, not from the export. [FINDINGS.md](FINDINGS.md) explains the numbers.
 
+`kazakh.json` holds the Kazakh page, and comes from `python -m qsl_lex.kazakh`. Its classes were set by the classifier of this repository, so its numbers must not be mixed with those of the other files. [KAZAKH.md](KAZAKH.md) explains it.
+
+| Key | Content |
+|---|---|
+| `videos`, `hands` | number of videos in the word list and of labelled hands |
+| `handshapes` | for each class: its `share` of the Kazakh hands and the average share in the 36 sets (`others`) |
+| `similar` | `sets`: similarity to each set with 1,000 words or more, with its `margin`. `typical`: the median between two of these sets |
+| `agreement` | how often a word has the same main handshape in Kazakh and in another set (`observed`), and by `chance` |
+| `words` | for each word: English meaning, YouTube id, number of hands, up to three handshapes with counts, one sample hand |
+
 `alphabet.json` holds the Alphabet page: `letters` in the order of the Kazakh alphabet, each with an SVG `outline`, the average overlap of its `own` images and its three `nearest` letters. It comes from `python -m qsl_lex.alphabet` and has nothing to do with the sets in the other files. [ALPHABET.md](ALPHABET.md) explains it.
 
 `similarity.json`: `{"metric": "...", "languages": ["arabic-syria"], "matrix": [[1.0]]}`, a symmetric matrix in the order of `languages`. 1 means identical handshape frequencies.
