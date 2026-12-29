@@ -1,7 +1,12 @@
 name: Deploy to GitHub Pages
 
-# Manual only: Pages has to be turned on in the repository settings first (see README.md).
+# Runs after every push to main whose checks passed, so a broken version is never published.
+# It can also be started by hand.
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +18,10 @@ concurrency:
 
 jobs:
   build:
+    # Pull requests, also from a fork with a branch called main, must not be published.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
@@ -21,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # The commit that was checked, even if main has moved on since.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
