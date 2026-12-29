@@ -15,6 +15,7 @@ const ILLUSTRATED = [
 
 const SOURCES = [
   ['https://www.spreadthesign.com', 'Spread the Sign', 'the online dictionary the sign videos come from'],
+  ['https://doi.org/10.5281/zenodo.22830162', 'QazSL', 'the images behind the Kazakh alphabet, licence CC BY 4.0'],
   ['https://asl-lex.org/visualization/', 'ASL-LEX', 'the visual lexicon of American Sign Language that this project follows'],
   [
     'https://aclanthology.org/2022.signlang-1.23',
@@ -164,7 +165,8 @@ export default function About() {
         <ul className="about-list">
           <li>
             <strong>There is no Kazakh language set.</strong> The 2024 demo showed the Russian (Belarus) set under
-            the name Kazakh. This version uses the source name.
+            the name Kazakh. This version uses the source name. The{' '}
+            <Link to={pagePath('/alphabet')}>Kazakh alphabet</Link> comes from another source and has letters only.
           </li>
           <li>
             <strong>Labels come from a classifier, not from people.</strong> Every label has a confidence of at least
@@ -239,7 +241,7 @@ export default function About() {
         </ul>
         <p>
           The videos, keypoints and labels belong to their owners and are not part of this repository. It holds only
-          aggregated counts and one sample skeleton per class.
+          aggregated counts, one sample skeleton per class and the outlines of the Kazakh letters.
         </p>
       </Section>
     </main>
