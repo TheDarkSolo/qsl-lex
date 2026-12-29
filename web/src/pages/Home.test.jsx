@@ -52,8 +52,6 @@ test('the landing does not wait for the data, and Go! opens the bubble chart', (
   show();
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Kazakh Sign Language');
   expect(screen.getByRole('link', { name: 'Go!' })).toHaveAttribute('href', '/bubbles');
-  const team = screen.getByRole('heading', { name: 'Meet our team' }).closest('section');
-  expect(within(team).getAllByRole('img')).toHaveLength(6);
 });
 
 test('each hearing figure has its source next to it', () => {

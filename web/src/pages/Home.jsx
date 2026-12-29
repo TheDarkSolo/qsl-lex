@@ -8,7 +8,6 @@ import Portraits from '../components/home/Portraits.jsx';
 import {
   BarsPreview, HandshapesPreview, NETWORK_WORDS, NetworkPreview, SimilarityPreview, WordPreview,
 } from '../components/home/Previews.jsx';
-import Team from '../components/home/Team.jsx';
 import { usePagePath } from '../components/home/usePagePath.js';
 import { LoadError, Loading } from '../components/Status.jsx';
 import { loadLetter, loadSimilarity, useAsync, useIndex, useLanguages } from '../lib/data.js';
@@ -215,7 +214,7 @@ export default function Home() {
           <h2>About the project</h2>
           <div>
             <p>
-              The team is building a research project that visualizes data from many sign languages. Seeing how the
+              QSL-LEX is a research project that visualizes data from many sign languages. Seeing how the
               languages are alike and how they differ helps to form hypotheses about them.
             </p>
             <p>
@@ -232,7 +231,6 @@ export default function Home() {
       <Portraits />
       <Explore index={index} error={error} loading={loading} retry={retry} />
       {index && <Tools index={index} />}
-      <Team />
     </main>
   );
 }
