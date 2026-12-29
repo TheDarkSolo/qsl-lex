@@ -120,15 +120,14 @@ export default function About() {
             the wrist is at zero, and scaled so that hand size does not matter.
           </li>
           <li>
-            <strong>Handshape.</strong> A classifier made by the supervisors’ research group gives each hand a class and a
-            confidence.
+            <strong>Handshape.</strong> A classifier gives each hand a class and a confidence.
           </li>
           <li>
             <strong>Counts.</strong> This project removes exact duplicates, counts classes per word and language, and
             draws the charts from the counts.
           </li>
         </ol>
-        <p>The keypoints and labels came from the research group. A labelled hand is one hand in one frame, not one sign.</p>
+        <p>The source data came from the research group. A labelled hand is one hand in one frame, not one sign.</p>
       </Section>
 
       <Section title="What a handshape class is">
