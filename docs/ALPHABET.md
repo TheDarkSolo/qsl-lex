@@ -17,7 +17,7 @@ The archive is not in this repository. Only the drawings and numbers in `web/pub
 
 ## This is not a Kazakh language set
 
-The other pages compare signs for words. An alphabet has no words, so it is not added to the 36 sets, and no total changes because of it. A Kazakh set still needs videos of signs for words.
+The other pages compare signs for words. An alphabet has no words, so it is not added to the 36 sets, and no total changes because of it. The Kazakh signs for words come from another source and have [a report of their own](KAZAKH.md).
 
 ## Why there are no skeletons or handshape classes
 
