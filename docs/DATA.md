@@ -285,7 +285,7 @@ This agrees with the presentation for most hands of each class. The test uses fl
 
 ## Correction to the 2024 demo
 
-**The source data has no Kazakh language set.** The 2024 demo had a set named "Kazakh". Its content is the set that the source calls "Russian (Belarus)". This version uses the source name, and nothing in it should be read as a result about Kazakh Sign Language.
+**The source data has no Kazakh language set.** The 2024 demo had a set named "Kazakh". Its content is the set that the source calls "Russian (Belarus)". This version uses the source name, and nothing in it should be read as a result about Kazakh Sign Language. The Kazakh letters on the Alphabet page come from another source, described in [ALPHABET.md](ALPHABET.md).
 
 **Method.** The network demo and the web prototype each used a file `output.json` with 36 sets. 35 sets have the same name and the same content in both. The remaining one is "Kazakh" in the first file and "Russian (Belarus)" in the second. Both have 8,277 entries, equal in content and order.
 

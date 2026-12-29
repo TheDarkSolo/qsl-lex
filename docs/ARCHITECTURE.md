@@ -48,4 +48,6 @@ Each word is `[word, frames, [[handshapeIndex, frames], ...]]`: up to five hands
 
 `findings.json` holds the numbers of the Findings page: one object per result (`common`, `agreement`, `words`, `neighbours`, `spoken`, `frequency`, `unusual`), each with its `checks`, plus `settings` and the list of compared `pairs`. It comes from `python -m qsl_lex.findings`, not from the export. [FINDINGS.md](FINDINGS.md) explains the numbers.
 
+`alphabet.json` holds the Alphabet page: `letters` in the order of the Kazakh alphabet, each with an SVG `outline`, the average overlap of its `own` images and its three `nearest` letters. It comes from `python -m qsl_lex.alphabet` and has nothing to do with the sets in the other files. [ALPHABET.md](ALPHABET.md) explains it.
+
 `similarity.json`: `{"metric": "...", "languages": ["arabic-syria"], "matrix": [[1.0]]}`, a symmetric matrix in the order of `languages`. 1 means identical handshape frequencies.

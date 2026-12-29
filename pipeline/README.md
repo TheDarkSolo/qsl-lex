@@ -121,6 +121,15 @@ files. Run it after an export. The method is described in [docs/FINDINGS.md](../
 python -m qsl_lex.findings data/labelled ../web/public/data/findings.json
 ```
 
+### Alphabet
+
+The drawings of the Alphabet page are made from the QazSL images, a separate public dataset. The method
+is described in [docs/ALPHABET.md](../docs/ALPHABET.md).
+
+```sh
+python -m qsl_lex.alphabet path/to/ksl_dataset_png ../web/public/data/alphabet.json
+```
+
 Every command exits with code 0 on success. If an input is missing or unusable, it prints one line
 that starts with `qsl-lex: error:` and exits with code 1. Wrong arguments give code 2.
 
