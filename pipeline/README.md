@@ -121,6 +121,22 @@ files. Run it after an export. The method is described in [docs/FINDINGS.md](../
 python -m qsl_lex.findings data/labelled ../web/public/data/findings.json
 ```
 
+### Kazakh words
+
+The Kazakh page is made from videos of [surdo.kz](http://www.surdo.kz), a separate source. The videos are not
+in this repository. `kazakh-words.tsv` lists the words with their meanings and video ids. Save each
+video as `<video id>.mp4` in a folder named `Kazakh`, then extract, classify and compare:
+
+```sh
+qsl-lex extract data/surdo data/kazakh_dataset.csv
+qsl-lex classify data/kazakh_dataset.csv data/model.joblib data/kazakh/kazakh_dataset_labeled.csv
+python -m qsl_lex.kazakh data/kazakh/kazakh_dataset_labeled.csv kazakh-words.tsv data/labelled \
+  data/model.joblib ../web/public/data/kazakh.json --workers 4
+```
+
+Keep the Kazakh file out of `data/labelled`, because its labels come from another classifier than
+the others. The method is described in [docs/KAZAKH.md](../docs/KAZAKH.md).
+
 ### Alphabet
 
 The drawings of the Alphabet page are made from the QazSL images, a separate public dataset. The method
